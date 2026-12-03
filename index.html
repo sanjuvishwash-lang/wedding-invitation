@@ -864,6 +864,9 @@ body.locked .nav{opacity:0;transform:translateY(-100%)}
    EVENTS (tickets)
    ===================================================================== */
 .events{background:var(--ivory)}
+.mandap{max-width:620px;margin:64px auto 0;padding:10px;border:1px solid var(--gold);border-radius:22px;background:#fffaf0;box-shadow:0 24px 60px -28px rgba(94,13,27,.35)}
+.mandap img{display:block;width:100%;height:auto;border-radius:14px}
+@media (max-width:600px){.mandap{margin-top:44px;padding:6px;border-radius:16px}.mandap img{border-radius:11px}}
 .tickets{display:grid;grid-template-columns:1fr;gap:34px}
 @media (min-width:920px){.tickets{grid-template-columns:1fr 1fr}}
 .ticket{position:relative;display:grid;grid-template-columns:92px 1fr;border-radius:22px;box-shadow:0 30px 60px rgba(44,6,16,.16);transition:transform .5s var(--ease)}
@@ -1484,6 +1487,7 @@ body.modal-open{overflow:hidden}
         <p class="rv">The Biye on the first night and the Bou Bhaat two days later — we would be honoured to have you with us for both.</p>
       </div>
       <div class="tickets" id="tickets"></div>
+      <figure class="mandap rv"><img src="mandap.jpg" alt="Illustrated bride and groom at the wedding mandap" loading="lazy" decoding="async" width="936" height="820"></figure>
     </div>
   </section>
 
