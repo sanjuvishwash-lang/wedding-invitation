@@ -864,9 +864,10 @@ body.locked .nav{opacity:0;transform:translateY(-100%)}
    EVENTS (tickets)
    ===================================================================== */
 .events{background:var(--ivory)}
-.mandap{max-width:620px;margin:64px auto 0;padding:10px;border:1px solid var(--gold);border-radius:22px;background:#fffaf0;box-shadow:0 24px 60px -28px rgba(94,13,27,.35)}
-.mandap img{display:block;width:100%;height:auto;border-radius:14px}
-@media (max-width:600px){.mandap{margin-top:44px;padding:6px;border-radius:16px}.mandap img{border-radius:11px}}
+.events{overflow-x:clip}
+.mandap{width:100vw;max-width:none;margin:72px 0 -120px calc(50% - 50vw);padding:0}
+.mandap img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 100%)}
+@media (max-width:700px){.mandap{margin:48px 0 -84px calc(50% - 50vw)}}
 .tickets{display:grid;grid-template-columns:1fr;gap:34px}
 @media (min-width:920px){.tickets{grid-template-columns:1fr 1fr}}
 .ticket{position:relative;display:grid;grid-template-columns:92px 1fr;border-radius:22px;box-shadow:0 30px 60px rgba(44,6,16,.16);transition:transform .5s var(--ease)}
