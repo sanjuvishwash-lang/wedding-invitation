@@ -815,6 +815,9 @@ body.locked .nav{opacity:0;transform:translateY(-100%)}
 .parents .p small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:2px 0 6px}
 .parents .p strong{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--wine);margin-bottom:6px}
 .parents .and{font-family:var(--script);font-size:46px;color:var(--gold)}
+.parents .p .addr{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;line-height:1.6;letter-spacing:.02em;color:var(--ink);opacity:.75}
+.parents .p .tel{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--gold);border-radius:999px;font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--wine);text-decoration:none}
+.parents .p .tel:hover{background:var(--gold);color:#fff}
 @media (max-width:600px){.parents{grid-template-columns:1fr;gap:6px}.parents .and{font-size:36px}}
 
 /* =====================================================================
@@ -1562,12 +1565,14 @@ body.modal-open{overflow:hidden}
 const W = {
   bride: "Mousumi",
   groom: "Sanju",
+  brideFull: "Mousumi Biswas",            // full names shown with the parents
+  groomFull: "Sanju Vishwash",
   brideBn: "মৌসুমী",                    // names in Bengali script
   groomBn: "সঞ্জু",
   tagline: "you are cordially invited",
   taglineBn: "শুভ পরিণয়ে আপনার সাদর আমন্ত্রণ",
   hashtag: "#SanjuWedsMousumi",
-  city: "Your City, Country",
+  city: "West Bengal, India",
 
   // Rabindranath Tagore — “Anonto Prem” (Unending Love)
   quoteBn: "তোমারেই যেন ভালোবাসিয়াছি শত রূপে শত বার\nজনমে জনমে, যুগে যুগে অনিবার।",
@@ -1576,8 +1581,12 @@ const W = {
   message: "With the blessings of our families, we joyfully invite you to celebrate our wedding. Your presence, love and blessings would make our celebration truly complete.",
 
   parents: {
-    bride: { relation: "Daughter of", names: "Mr. & Mrs. Bride's Parents" },
-    groom: { relation: "Son of",      names: "Mr. & Mrs. Groom's Parents" }
+    bride: { relation: "Daughter of", names: "Sri Makhan Kumar Biswas",
+             address: ["Vill: Jaguli, Kugachi Mode", "P.O: Ghetugachi, P.S: Chakdaha", "Dist: Nadia, West Bengal"],
+             phone: "7011827325" },
+    groom: { relation: "Son of",      names: "Sri Samir Biswas",
+             address: ["Neelganj, Beraberia Notun Bazar", "Barasat, North 24 Parganas", "West Bengal – 700121"],
+             phone: "7290993470" }
   },
 
   // Photos — put files in this folder and write their names, e.g. "hero.jpg"
@@ -1595,7 +1604,7 @@ const W = {
       day: "Thursday", date: "11 February 2027", dateShort: "11.02.2027",
       time: "6:30 PM onwards",
       start: "2027-02-11T18:30:00+05:30", end: "2027-02-11T23:30:00+05:30",
-      venue: "Wedding Venue Name", address: "Street address, Area, City",
+      venue: "Bride's Residence", address: "Jaguli, Kugachi Mode, Ghetugachi, Chakdaha, Nadia, West Bengal",
       mapsLink: "",
       schedule: [["9:00 AM","Gaye Holud (family)"],["6:30 PM","Bor Jatri arrives"],["7:30 PM","Saat Paak & Shubho Drishti"],["7:45 PM","Mala Bodol"],["8:15 PM","Sampradan"],["9:00 PM","Sindoor Daan"],["9:30 PM","Biyebarir Bhoj (dinner)"]]
     },
@@ -1604,7 +1613,7 @@ const W = {
       day: "Saturday", date: "13 February 2027", dateShort: "13.02.2027",
       time: "7:30 PM onwards",
       start: "2027-02-13T19:30:00+05:30", end: "2027-02-13T23:30:00+05:30",
-      venue: "Reception Venue Name", address: "Street address, Area, City",
+      venue: "Groom's Residence", address: "Neelganj, Beraberia Notun Bazar, Barasat, North 24 Parganas, West Bengal 700121",
       mapsLink: "",
       schedule: [["12:30 PM","Bou Bhaat ritual (family)"],["7:30 PM","Guests arrive"],["8:00 PM","The couple's entrance"],["8:30 PM","Dinner"],["10:30 PM","Farewell"]]
     }
@@ -2239,10 +2248,14 @@ const mq = [`${W.groom} & ${W.bride}`, 'শুভ বিবাহ', ...EV.map(e 
 $('#marquee').innerHTML = [...mq, ...mq, ...mq, ...mq].map(t => `<span${/[\u0980-\u09FF]/.test(t) ? ' class="bn"' : ''}>${esc(t)}</span>`).join('');
 
 $('#message').textContent = W.message;
+const parentCard = (name, pr) => `<div class="p rv"><strong>${esc(name)}</strong><small>${esc(pr.relation)}</small>${esc(pr.names)}`
+  + (pr.address && pr.address.length ? `<span class="addr">${pr.address.map(esc).join('<br>')}</span>` : '')
+  + (pr.phone ? `<a class="tel" href="tel:+91${esc(pr.phone)}">☎ ${esc(pr.phone.replace(/(\d{5})(\d{5})/, '$1 $2'))}</a>` : '')
+  + `</div>`;
 $('#parents').innerHTML = `
-  <div class="p rv"><strong>${esc(W.groom)}</strong><small>${esc(W.parents.groom.relation)}</small>${esc(W.parents.groom.names)}</div>
+  ${parentCard(W.groomFull || W.groom, W.parents.groom)}
   <div class="and rv">&amp;</div>
-  <div class="p rv"><strong>${esc(W.bride)}</strong><small>${esc(W.parents.bride.relation)}</small>${esc(W.parents.bride.names)}</div>`;
+  ${parentCard(W.brideFull || W.bride, W.parents.bride)}`;
 
 $('#until').textContent = `until the Shubho Drishti · ${EV[0].day}, ${EV[0].date}`;
 
