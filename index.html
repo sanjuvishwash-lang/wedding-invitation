@@ -816,8 +816,9 @@ body.locked .nav{opacity:0;transform:translateY(-100%)}
 .parents .p strong{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--wine);margin-bottom:6px}
 .parents .and{font-family:var(--script);font-size:46px;color:var(--gold)}
 .parents .p .addr{display:block;margin-top:10px;font-family:var(--sans);font-size:13px;line-height:1.6;letter-spacing:.02em;color:var(--ink);opacity:.75}
-.parents .p .tel{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--gold);border-radius:999px;font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--wine);text-decoration:none}
-.parents .p .tel:hover{background:var(--gold);color:#fff}
+.contact{text-align:center;margin-top:18px}
+.parents .p .tel,.contact .tel{display:inline-block;margin-top:10px;padding:5px 14px;border:1px solid var(--gold);border-radius:999px;font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--wine);text-decoration:none}
+.parents .p .tel:hover,.contact .tel:hover{background:var(--gold);color:#fff}
 @media (max-width:600px){.parents{grid-template-columns:1fr;gap:6px}.parents .and{font-size:36px}}
 
 /* =====================================================================
@@ -1458,6 +1459,7 @@ body.modal-open{overflow:hidden}
       <svg class="orn rv"><use href="#orn"/></svg>
       <div class="parents" id="parents"></div>
       <p class="blessing rv"><span class="bn">আপনাদের উপস্থিতি ও আশীর্বাদ কাম্য</span>Your presence and blessings are all we wish for</p>
+      <div class="contact rv" id="contact"></div>
     </div>
   </section>
 
@@ -1580,10 +1582,10 @@ const W = {
   quoteBy: "Rabindranath Tagore",
   message: "With the blessings of our families, we joyfully invite you to celebrate our wedding. Your presence, love and blessings would make our celebration truly complete.",
 
+  contactPhone: "7290993470",           // shown below the blessing line
   parents: {
     bride: { relation: "Daughter of", names: "Sri Makhan Kumar Biswas" },
-    groom: { relation: "Son of",      names: "Sri Samir Biswas",
-             phone: "7290993470" }
+    groom: { relation: "Son of",      names: "Sri Samir Biswas" }
   },
 
   // Photos — put files in this folder and write their names, e.g. "hero.jpg"
@@ -2253,6 +2255,8 @@ $('#parents').innerHTML = `
   ${parentCard(W.groomFull || W.groom, W.parents.groom)}
   <div class="and rv">&amp;</div>
   ${parentCard(W.brideFull || W.bride, W.parents.bride)}`;
+if (W.contactPhone) $('#contact').innerHTML = `<a class="tel" href="tel:+91${esc(W.contactPhone)}">☎ ${esc(W.contactPhone.replace(/(\d{5})(\d{5})/, '$1 $2'))}</a>`;
+else $('#contact').remove();
 
 $('#until').textContent = `until the Shubho Drishti · ${EV[0].day}, ${EV[0].date}`;
 
